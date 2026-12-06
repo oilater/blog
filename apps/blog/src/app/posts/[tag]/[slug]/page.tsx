@@ -18,7 +18,8 @@ import { formatDate } from '#/lib/date';
 import { findLcpImageSrc } from '#/lib/lcp-image';
 import { BlogConfig } from '#/constants/config';
 import { getAdjacentPosts, getAllPosts, getExcerpt, getPost } from '#/lib/posts';
-import { rehypeImageSize } from '#/lib/rehype-image-size';
+import { rehypeImageSize, resolveAvifSrc } from '#/lib/rehype-image-size';
+import { remarkObsidianImages } from '#/lib/remark-obsidian-images.mjs';
 import { Comments } from '../../components/Comments';
 import { PostNavigation } from '../../components/PostNavigation';
 import { ReadingProgress } from '../../components/ReadingProgress';
@@ -101,7 +102,12 @@ export default async function PostPage({ params }: Props) {
   } else {
     const lcpSrc = findLcpImageSrc(content);
     if (lcpSrc) {
-      ReactDOM.preload(lcpSrc, { as: 'image', fetchPriority: 'high' });
+      const avifSrc = await resolveAvifSrc(lcpSrc);
+      ReactDOM.preload(avifSrc ?? lcpSrc, {
+        as: 'image',
+        fetchPriority: 'high',
+        type: avifSrc ? 'image/avif' : undefined,
+      });
     }
   }
 
@@ -116,7 +122,7 @@ export default async function PostPage({ params }: Props) {
           components={components}
           options={{
             mdxOptions: {
-              remarkPlugins: [remarkGfm, remarkMath],
+              remarkPlugins: [remarkGfm, remarkMath, remarkObsidianImages],
               rehypePlugins: [
                 rehypeSlug,
                 [rehypeAutolinkHeadings, { behavior: 'append' }],

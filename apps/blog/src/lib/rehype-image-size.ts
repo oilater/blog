@@ -83,7 +83,7 @@ async function resolveViaFs(src: string): Promise<ManifestMeta | null> {
   }
 }
 
-async function resolveAvifSrc(src: string): Promise<string | null> {
+export async function resolveAvifSrc(src: string): Promise<string | null> {
   if (!src.endsWith('.webp')) return null;
   const avifSrc = src.replace(/\.webp$/, '.avif');
   const avifPath = path.join(process.cwd(), 'public', avifSrc);

@@ -1,1 +1,4 @@
-{}
+{
+  "attachmentFolderPath": "posts-source/attachments",
+  "useMarkdownLinks": false
+}

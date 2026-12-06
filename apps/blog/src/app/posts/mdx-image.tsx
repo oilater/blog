@@ -38,7 +38,6 @@ export function MdxImage(props: MdxImageProps) {
     >
       <picture>
         {avifSrc && <source type="image/avif" srcSet={avifSrc} />}
-        <source type="image/webp" srcSet={props.src} />
         <img
           ref={imgRef}
           className={`markdown-img ${isLCP ? 'lcp' : ''} ${loaded ? 'loaded' : ''}`}

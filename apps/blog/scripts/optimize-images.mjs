@@ -3,6 +3,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
+import { ATTACHMENT_DIR, attachmentOutputs } from '../src/lib/obsidian-attachments.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const BLOG_ROOT = path.resolve(__dirname, '..');
@@ -22,7 +23,7 @@ const GREEN = '\x1b[32m';
 const DIM = '\x1b[2m';
 const RESET = '\x1b[0m';
 
-async function walk(dir) {
+async function walk(dir, accepts) {
   let entries;
   try {
     entries = await fs.readdir(dir, { withFileTypes: true });
@@ -35,8 +36,8 @@ async function walk(dir) {
   for (const entry of entries) {
     const full = path.join(dir, entry.name);
     if (entry.isDirectory()) {
-      files.push(...(await walk(full)));
-    } else if (entry.isFile() && SOURCE_EXTS.has(path.extname(entry.name).toLowerCase())) {
+      files.push(...(await walk(full, accepts)));
+    } else if (entry.isFile() && accepts(full)) {
       files.push(full);
     }
   }
@@ -89,6 +90,9 @@ async function fileExists(p) {
 }
 
 function plannedOutputs(srcRel) {
+  if (srcRel.startsWith(`${ATTACHMENT_DIR}/`)) {
+    return attachmentOutputs(srcRel.slice(ATTACHMENT_DIR.length + 1));
+  }
   const noExt = srcRel.replace(/\.(jpe?g|png)$/i, '');
   return [
     { rel: `${noExt}.avif`, format: 'avif' },
@@ -100,9 +104,14 @@ async function convert(srcAbs, outputs) {
   const base = sharp(srcAbs).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true });
 
   const results = await Promise.allSettled(
-    outputs.map(async ({ rel, format }) => {
+    outputs.map(async ({ rel, format, passthrough }) => {
       const outAbs = path.join(OUTPUT_ROOT, rel);
       await fs.mkdir(path.dirname(outAbs), { recursive: true });
+      if (passthrough) {
+        const { width, height } = await sharp(srcAbs).metadata();
+        await fs.copyFile(srcAbs, outAbs);
+        return { format, bytes: (await fs.stat(outAbs)).size, width, height };
+      }
       const { data, info } = await base
         .clone()
         .toFormat(format)
@@ -143,9 +152,14 @@ async function convert(srcAbs, outputs) {
 }
 
 async function main() {
-  const sources = await walk(SOURCE_ROOT);
+  const sources = await walk(SOURCE_ROOT, (file) => {
+    const rel = path.relative(SOURCE_ROOT, file);
+    return rel.startsWith(`${ATTACHMENT_DIR}/`)
+      ? attachmentOutputs(rel.slice(ATTACHMENT_DIR.length + 1)).length > 0
+      : SOURCE_EXTS.has(path.extname(file).toLowerCase());
+  });
   const cache = await loadCache();
-  const stats = { processed: 0, skipped: 0, failed: [], savedBytes: 0, sourceBytes: 0 };
+  const stats = { processed: 0, skipped: 0, failed: [], savedBytes: 0, equivalentSourceBytes: 0 };
   const seenSourceRels = new Set();
 
   for (const srcAbs of sources) {
@@ -182,7 +196,7 @@ async function main() {
         meta,
       };
       stats.processed++;
-      stats.sourceBytes += srcBuffer.length;
+      stats.equivalentSourceBytes += srcBuffer.length * outputs.length;
       for (const c of converted) {
         if (c.result.status === 'fulfilled') stats.savedBytes += c.result.value.bytes;
       }
@@ -192,7 +206,13 @@ async function main() {
   }
 
   for (const rel of Object.keys(cache.entries)) {
-    if (!seenSourceRels.has(rel)) delete cache.entries[rel];
+    if (seenSourceRels.has(rel)) continue;
+    if (rel.startsWith(`${ATTACHMENT_DIR}/`)) {
+      for (const output of plannedOutputs(rel)) {
+        await fs.rm(path.join(OUTPUT_ROOT, output.rel), { force: true });
+      }
+    }
+    delete cache.entries[rel];
   }
 
   await saveCache(cache);
@@ -203,11 +223,11 @@ async function main() {
   }
 
   const reduction =
-    stats.sourceBytes > 0
-      ? `${Math.round((1 - stats.savedBytes / (stats.sourceBytes * 2)) * 100)}% vs source`
+    stats.equivalentSourceBytes > 0
+      ? `${Math.round((1 - stats.savedBytes / stats.equivalentSourceBytes) * 100)}% vs source`
       : 'n/a';
 
-  const summary = `[optimize-images] processed ${stats.processed} × 2 formats, skipped ${stats.skipped}, failed ${stats.failed.length} (${reduction})`;
+  const summary = `[optimize-images] processed ${stats.processed}, skipped ${stats.skipped}, failed ${stats.failed.length} (${reduction})`;
   console.log(stats.failed.length > 0 ? `${RED}${summary}${RESET}` : `${GREEN}${summary}${RESET}`);
 
   for (const line of stats.failed) {
