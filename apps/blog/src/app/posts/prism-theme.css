@@ -45,11 +45,7 @@ pre[class*="language-"] {
 }
 
 .code-line {
-  background-color: #011627;
-}
-
-[data-theme="dark"] .code-line {
-  background-color: #1e1e1e;
+  background-color: transparent;
 }
 
 /* Tokens */

@@ -517,6 +517,10 @@
   .markdown-copy-button {
     opacity: 1;
   }
+
+  .markdown-body .markdown-code-block > pre {
+    padding-top: 2.5rem;
+  }
 }
 
 .sr-only {
