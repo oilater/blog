@@ -5,14 +5,24 @@ import { hasPostIcon, PostIcon } from './PostIcon';
 export function PostThumbnail({ src, icon, isGrid }: { src?: string; icon?: string; isGrid: boolean }) {
   if (src) {
     return (
-      <span className={isGrid ? styles.gridImageThumbnail : styles.listImageThumbnail}>
+      <span className={isGrid ? styles.gridCover : styles.listImageThumbnail}>
         <Image
           src={src}
           alt=""
           fill
-          sizes={isGrid ? '(max-width: 640px) 72px, 88px' : '(max-width: 640px) 76px, 124px'}
+          sizes={isGrid ? '(max-width: 560px) 100vw, (max-width: 860px) 50vw, 402px' : '(max-width: 640px) 76px, 124px'}
           className={styles.image}
         />
+      </span>
+    );
+  }
+
+  if (isGrid) {
+    return (
+      <span className={styles.gridCoverArt} aria-hidden="true">
+        <span className={styles.coverGlyph}>
+          <PostIcon name={hasPostIcon(icon) ? icon : 'edit'} size={34} />
+        </span>
       </span>
     );
   }

@@ -29,14 +29,37 @@ export const listImageThumbnail = style([
   },
 ]);
 
-export const gridImageThumbnail = style([
-  thumbnail,
+export const gridCover = style({
+  position: 'relative',
+  order: -1,
+  width: '100%',
+  aspectRatio: '16 / 9',
+  flexShrink: 0,
+  overflow: 'hidden',
+});
+
+const coverInk = `color-mix(in srgb, ${themeColor.colors.highLightFontColor} 14%, transparent)`;
+
+export const gridCoverArt = style([
+  gridCover,
   {
-    width: 88,
-    height: 88,
-    '@media': { '(max-width: 640px)': { width: 72, height: 72 } },
+    display: 'grid',
+    placeItems: 'center',
+    backgroundColor: themeColor.colors.surfaceHover,
+    backgroundImage: `radial-gradient(circle at 74% 18%, ${coverInk} 0%, transparent 63%), repeating-linear-gradient(135deg, transparent 0 17px, ${coverInk} 17px 18px, transparent 18px 27px)`,
   },
 ]);
+
+export const coverGlyph = style({
+  ...squircle,
+  display: 'grid',
+  placeItems: 'center',
+  width: 64,
+  height: 64,
+  borderRadius: 20,
+  backgroundColor: themeColor.colors.selectionBackground,
+  color: themeColor.colors.selectionForeground,
+});
 
 export const image = style({
   objectFit: 'cover',

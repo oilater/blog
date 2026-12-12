@@ -22,6 +22,8 @@ export const themeColor = createThemeContract({
     surface: null,
     surfaceHover: null,
     accentSoft: null,
+    selectionBackground: null,
+    selectionForeground: null,
   },
 });
 
@@ -40,12 +42,14 @@ createGlobalTheme('[data-theme="light"]', themeColor, {
     cardDescriptionFontColor: palette.grey600,
     borderColor: palette.grey300,
     contentFontColor: palette.grey600,
-    highLightFontColor: '#4f46e5',
+    highLightFontColor: '#35634d',
     postCodeColor: '#E9ECEF',
     skeletonColor: palette.grey100,
-    surface: '#f8f8ff',
-    surfaceHover: '#f0f1ff',
-    accentSoft: 'rgba(79, 70, 229, 0.08)',
+    surface: '#f6f7f6',
+    surfaceHover: '#eef1ee',
+    accentSoft: 'rgba(53, 99, 77, 0.10)',
+    selectionBackground: '#d7e5da',
+    selectionForeground: '#234534',
   },
 });
 
@@ -64,11 +68,13 @@ createGlobalTheme('[data-theme="dark"]', themeColor, {
     cardDescriptionFontColor: '#bdbbc5',
     borderColor: '#3d3c45',
     contentFontColor: '#cbc9d3',
-    highLightFontColor: '#b8aaf8',
+    highLightFontColor: '#a4c5ae',
     postCodeColor: '#28282f',
     skeletonColor: '#303037',
     surface: '#242429',
     surfaceHover: '#34343d',
-    accentSoft: 'rgba(184, 170, 248, 0.14)',
+    accentSoft: 'rgba(164, 197, 174, 0.14)',
+    selectionBackground: '#46594d',
+    selectionForeground: '#f1f8f2',
   },
 });

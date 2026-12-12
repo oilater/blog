@@ -8,7 +8,7 @@ export function PostCard({ post, isGrid }: { post: PostMetadata; isGrid: boolean
   return (
     <article>
       <Link href={`/posts/${post.slug}`} className={isGrid ? styles.gridPostLink : styles.postLink} prefetch={false}>
-        <div className={styles.postBody}>
+        <div className={isGrid ? styles.gridPostBody : styles.postBody}>
           <span className={styles.postMeta}>
             {post.tag && <span className={styles.postTagBadge}>{post.tag}</span>}
             <time className={styles.postDate}>{formatDotDate(post.date)}</time>

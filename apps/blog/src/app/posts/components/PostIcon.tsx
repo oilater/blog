@@ -111,12 +111,12 @@ export function hasPostIcon(name?: string): name is string {
   return !!name && name in ICONS;
 }
 
-export function PostIcon({ name }: { name: string }) {
+export function PostIcon({ name, size = 28 }: { name: string; size?: number }) {
   return (
     <svg
       viewBox="0 0 24 24"
-      width="28"
-      height="28"
+      width={size}
+      height={size}
       fill="none"
       stroke="currentColor"
       strokeWidth="1.5"

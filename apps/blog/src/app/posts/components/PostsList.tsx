@@ -14,6 +14,7 @@ type View = (typeof viewOptions)[number]['value'];
 
 export function PostsList({ posts }: { posts: PostMetadata[] }) {
   const [view, setView] = useState<View>('list');
+  const [interacted, setInteracted] = useState(false);
 
   useEffect(() => {
     try {
@@ -28,7 +29,14 @@ export function PostsList({ posts }: { posts: PostMetadata[] }) {
   return (
     <>
       <div className={styles.viewToolbar}>
-        <div role="group" aria-label="게시글 보기 방식" className={styles.viewOptions}>
+        <div
+          role="group"
+          aria-label="게시글 보기 방식"
+          className={styles.viewOptions}
+          data-view={view}
+          data-interacted={interacted ? '' : undefined}
+        >
+          <span className={styles.viewIndicator} aria-hidden="true" />
           {viewOptions.map(({ value, label, icon }) => (
             <button
               key={value}
@@ -38,6 +46,7 @@ export function PostsList({ posts }: { posts: PostMetadata[] }) {
               className={styles.viewButton}
               title={label}
               onClick={() => {
+                setInteracted(true);
                 setView(value);
                 try {
                   localStorage.setItem(VIEW_KEY, value);

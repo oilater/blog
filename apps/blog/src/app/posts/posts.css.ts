@@ -28,36 +28,35 @@ export const tagTrack = style({
   backgroundColor: themeColor.colors.tagBackground,
 });
 
-// Samples of a damped spring with a small overshoot.
-const categorySpring =
-  'linear(0, .108, .332, .571, .77, .912, .999, 1.041, 1.054, 1.05, 1.038, 1.025, 1.014, 1.006, 1.001, .998, 1)';
+// Critically damped spring sampled as CSS easing, without overshoot.
+const selectionSpring =
+  'linear(0, .11, .31, .503, .658, .772, .851, .905, .94, .963, .977, .986, .992, .996, .998, .999, 1)';
 
-export const tagIndicator = style({
+const selectionIndicator = style({
   position: 'absolute',
   zIndex: -1,
-  inset: '4px auto 4px 0',
-  width: 0,
   borderRadius: 999,
   pointerEvents: 'none',
-  backgroundColor: themeColor.colors.surfaceHover,
-  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.14)',
-  selectors: {
-    [`${tagTrack}[data-ready] &`]: {
-      transition:
-        'transform 520ms var(--category-tab-easing, ease-out), width 520ms var(--category-tab-easing, ease-out)',
-    },
-  },
+  backgroundColor: themeColor.colors.selectionBackground,
+  transition: 'transform 360ms var(--selection-easing, ease-out), width 360ms var(--selection-easing, ease-out)',
   '@supports': {
     '(transition-timing-function: linear(0, 1))': {
-      vars: { '--category-tab-easing': categorySpring },
+      vars: { '--selection-easing': selectionSpring },
     },
   },
   '@media': {
-    '(prefers-reduced-motion: reduce)': {
-      selectors: { [`${tagTrack}[data-ready] &`]: { transition: 'none' } },
-    },
+    '(prefers-reduced-motion: reduce)': { transition: 'none' },
   },
 });
+
+export const tagIndicator = style([
+  selectionIndicator,
+  {
+    inset: '4px auto 4px 0',
+    width: 0,
+    selectors: { [`${tagTrack}:not([data-ready]) &`]: { transitionDuration: '0s' } },
+  },
+]);
 
 export const tagButton = style({
   display: 'grid',
@@ -72,8 +71,11 @@ export const tagButton = style({
   textDecoration: 'none',
   whiteSpace: 'nowrap',
   selectors: {
-    '&:hover, &[data-selected="true"]': { color: themeColor.colors.titleFontColor },
-    [`${tagTrack}:not([data-ready]) &[data-selected="true"]`]: { backgroundColor: themeColor.colors.surfaceHover },
+    '&:hover': { color: themeColor.colors.titleFontColor },
+    '&[data-selected="true"]': { color: themeColor.colors.selectionForeground },
+    [`${tagTrack}:not([data-ready]) &[data-selected="true"]`]: {
+      backgroundColor: themeColor.colors.selectionBackground,
+    },
     '&:focus-visible': { outline: `2px solid ${themeColor.colors.highLightFontColor}`, outlineOffset: -2 },
   },
 });
@@ -91,12 +93,27 @@ export const viewToolbar = style({
 });
 
 export const viewOptions = style({
+  position: 'relative',
+  isolation: 'isolate',
   display: 'inline-flex',
   gap: 4,
   padding: 4,
   borderRadius: 999,
   backgroundColor: themeColor.colors.tagBackground,
 });
+
+export const viewIndicator = style([
+  selectionIndicator,
+  {
+    inset: '4px auto 4px 4px',
+    width: 36,
+    transform: 'translateX(0)',
+    selectors: {
+      [`${viewOptions}[data-view="cards"] &`]: { transform: 'translateX(40px)' },
+      [`${viewOptions}:not([data-interacted]) &`]: { transitionDuration: '0s' },
+    },
+  },
+]);
 
 export const viewButton = style({
   display: 'inline-flex',
@@ -111,13 +128,8 @@ export const viewButton = style({
   color: themeColor.colors.cardDescriptionFontColor,
   cursor: 'pointer',
   selectors: {
-    '&:hover, &[aria-pressed="true"]': {
-      color: themeColor.colors.titleFontColor,
-    },
-    '&[aria-pressed="true"]': {
-      backgroundColor: themeColor.colors.surfaceHover,
-      boxShadow: '0 1px 3px rgba(0, 0, 0, 0.15)',
-    },
+    '&:hover': { color: themeColor.colors.titleFontColor },
+    '&[aria-pressed="true"]': { color: themeColor.colors.selectionForeground },
     '&:focus-visible': {
       outline: `2px solid ${themeColor.colors.highLightFontColor}`,
       outlineOffset: 2,
@@ -167,11 +179,16 @@ export const postLink = style({
 export const gridPostLink = style([
   postLink,
   {
-    alignItems: 'flex-start',
+    flexDirection: 'column',
+    alignItems: 'stretch',
     boxSizing: 'border-box',
-    gap: 12,
+    gap: 0,
     height: '100%',
-    padding: '18px 16px 18px 18px',
+    padding: 0,
+    overflow: 'hidden',
+    '@media': {
+      '(max-width: 599px)': { padding: 0 },
+    },
   },
 ]);
 
@@ -182,6 +199,8 @@ export const postBody = style({
   flexDirection: 'column',
   gap: 8,
 });
+
+export const gridPostBody = style([postBody, { padding: '16px 18px 20px' }]);
 
 export const postMeta = style({
   display: 'flex',
