@@ -1,27 +1,34 @@
+import Image from 'next/image';
 import * as styles from './Intro.css';
 import { SectionTitle } from './SectionTitle';
 
-const paragraphs = [
-  '안녕하세요, 측정을 기반으로 개선하고 문제의 본질을 파고드는 프론트엔드 개발자 김성현입니다.',
-  '누구나 빠르게 만들 수 있는 시대가 되었지만, 그만큼 쓰이지 못하고 버려지는 소프트웨어도 늘었다고 생각합니다. 저는 사회의 문제를 해결하고, 사람들에게 실질적인 도움이 되는 소프트웨어를 만들고 싶습니다. 그래서 먼저 왜 필요한지를 고민하고, 사용자가 불편을 느낄 지점을 찾고, 모바일 환경을 기준으로 성능을 측정하고 개선합니다.',
-];
-
 export function Intro() {
   return (
-    <div className={styles.wrapper}>
-      <div className={styles.photoWrapper}>
-        <img src="/images/me.jpg" className={styles.profileImage} alt="김성현" />
-      </div>
-
+    <section className={styles.wrapper}>
       <SectionTitle>👋 About me</SectionTitle>
 
-      <div className={styles.paragraphs}>
-        {paragraphs.map((line) => (
-          <p key={line} className={styles.paragraph}>
-            {line}
+      <div className={styles.introLayout}>
+        <p className={styles.greeting}>안녕하세요. 웹 개발자 김성현입니다.</p>
+        <Image
+          src="/images/me.jpg"
+          className={styles.profileImage}
+          alt="김성현"
+          width={413}
+          height={531}
+          sizes="(max-width: 560px) 76px, 148px"
+        />
+        <div className={styles.paragraphs}>
+          <p className={styles.paragraph}>
+            새로운 것을 배우고 어디에 적용할 수 있을지 고민하는 걸 좋아합니다. 섬세한 편이라 일할 때 작은 불편함을 잘 파악합니다. AI 산출물은 팀원들이 읽고 검토하기 쉽게 다듬고, 느리다고 생각되면 직접 성능을 측정해 병목을 찾아
+            개선합니다.
           </p>
-        ))}
+          <p className={styles.paragraph}>
+            복잡한 내용을 쉽게 풀어 설명하는 걸 좋아합니다. 사내 스터디와 운영체제 세미나를 진행하며 공부한 내용을
+            나누고, 가끔 학생들을 대상으로 스크래치를 가르쳐주기도 합니다.
+          </p>
+          <p className={styles.paragraph}>개발 외에는 클라이밍과 영어 회화를 꾸준히 하고 있습니다.</p>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

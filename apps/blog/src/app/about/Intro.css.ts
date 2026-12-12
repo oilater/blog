@@ -7,18 +7,42 @@ export const wrapper = style({
   marginBottom: 50,
 });
 
-export const photoWrapper = style({
-  display: 'flex',
-  justifyContent: 'center',
-  marginBottom: 24,
+export const introLayout = style({
+  display: 'grid',
+  gridTemplateAreas: '"greeting photo" "bio photo"',
+  gridTemplateColumns: 'minmax(0, 1fr) 148px',
+  gridTemplateRows: 'auto 1fr',
+  alignItems: 'start',
+  gap: '12px 32px',
+  '@media': {
+    '(max-width: 560px)': {
+      gridTemplateAreas: '"greeting photo" "bio bio"',
+      gridTemplateColumns: 'minmax(0, 1fr) 76px',
+      gap: '14px 16px',
+    },
+  },
+});
+
+export const greeting = style({
+  gridArea: 'greeting',
+  alignSelf: 'center',
+  fontSize: 19,
+  lineHeight: 1.5,
+  fontWeight: 650,
+  color: themeColor.colors.titleFontColor,
+  wordBreak: 'keep-all',
 });
 
 export const profileImage = style({
   ...squircle,
-  width: 180,
+  gridArea: 'photo',
+  width: '100%',
   height: 'auto',
-  borderRadius: 24,
-  backgroundColor: '#f0f0f0',
+  borderRadius: 20,
+  backgroundColor: themeColor.colors.contentBackground,
+  '@media': {
+    '(max-width: 560px)': { borderRadius: 14 },
+  },
 });
 
 export const contact = style({
@@ -65,6 +89,7 @@ export const textSection = style({
 });
 
 export const paragraphs = style({
+  gridArea: 'bio',
   display: 'flex',
   flexDirection: 'column',
   gap: 12,
