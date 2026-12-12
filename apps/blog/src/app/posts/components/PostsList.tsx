@@ -33,8 +33,10 @@ export function PostsList({ posts }: { posts: PostMetadata[] }) {
             <button
               key={value}
               type="button"
+              aria-label={label}
               aria-pressed={view === value}
               className={styles.viewButton}
+              title={label}
               onClick={() => {
                 setView(value);
                 try {
@@ -45,8 +47,8 @@ export function PostsList({ posts }: { posts: PostMetadata[] }) {
               }}
             >
               <svg
-                width="16"
-                height="16"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -57,7 +59,6 @@ export function PostsList({ posts }: { posts: PostMetadata[] }) {
               >
                 <path d={icon} />
               </svg>
-              {label}
             </button>
           ))}
         </div>

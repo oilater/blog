@@ -1,4 +1,5 @@
 import { style } from '@vanilla-extract/css';
+import { squircle } from '#/tokens/shape';
 import { themeColor } from '#/tokens/theme.css';
 
 export const tocWrapper = style({
@@ -64,10 +65,11 @@ export const tocLinkActive = style({
 });
 
 export const tocMobile = style({
+  ...squircle,
   marginBottom: 32,
   padding: '12px 16px',
   border: `1px solid ${themeColor.colors.borderColor}`,
-  borderRadius: 8,
+  borderRadius: 16,
   '@media': {
     '(min-width: 1340px)': {
       display: 'none',

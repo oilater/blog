@@ -11,6 +11,15 @@ const withVanillaExtract = createVanillaExtractPlugin();
 const nextConfig = {
   reactStrictMode: true,
   turbopack: {},
+  async redirects() {
+    return [
+      {
+        source: encodeURI('/posts/개발/요청이의-대모험'),
+        destination: encodeURI('/posts/웹 소설/요청이의-대모험'),
+        permanent: true,
+      },
+    ];
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [680, 750, 1080],

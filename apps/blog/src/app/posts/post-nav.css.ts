@@ -1,4 +1,5 @@
 import { style } from '@vanilla-extract/css';
+import { squircle } from '#/tokens/shape';
 import { themeColor } from '#/tokens/theme.css';
 
 export const nav = style({
@@ -14,11 +15,12 @@ export const nav = style({
 });
 
 export const card = style({
+  ...squircle,
   display: 'flex',
   flexDirection: 'column',
   gap: 6,
   padding: '16px 20px',
-  borderRadius: 12,
+  borderRadius: 20,
   border: `1px solid ${themeColor.colors.borderColor}`,
   textDecoration: 'none',
   transition: 'border-color 0.15s ease',

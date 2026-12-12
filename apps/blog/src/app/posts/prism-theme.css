@@ -20,7 +20,8 @@ pre[class*="language-"] {
   margin: 1.5rem 0;
   overflow: auto;
   background: #011627;
-  border-radius: 6px;
+  border-radius: 14px;
+  corner-shape: squircle;
 }
 
 /* Inline code */

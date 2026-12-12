@@ -159,7 +159,8 @@
   padding: 0.85rem 1rem;
   border: 1px solid color-mix(in srgb, var(--callout-accent) 24%, transparent);
   border-inline-start: 3px solid var(--callout-accent);
-  border-radius: 0.65rem;
+  border-radius: 16px;
+  corner-shape: squircle;
   background: color-mix(in srgb, var(--callout-accent) var(--callout-tint), transparent);
 }
 
@@ -255,7 +256,7 @@ summary.markdown-callout-title::after {
   padding: 0.2em 0.4em;
   font-size: 0.9em;
   background-color: #f3f4f6;
-  border-radius: 3px;
+  border-radius: 5px;
   font-family: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Consolas, "Courier New", monospace;
 }
 
@@ -266,7 +267,8 @@ summary.markdown-callout-title::after {
   font-size: 0.9em;
   line-height: 1.5;
   background-color: #1e1e1e;
-  border-radius: 6px;
+  border-radius: 14px;
+  corner-shape: squircle;
 }
 
 .markdown-body pre code {
@@ -306,14 +308,16 @@ summary.markdown-callout-title::after {
 .markdown-body img {
   max-width: 100%;
   margin: 0;
-  border-radius: 6px;
+  border-radius: 18px;
+  corner-shape: squircle;
 }
 
 .markdown-img-wrapper {
   display: block;
   width: 100%;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 18px;
+  corner-shape: squircle;
   margin: 1.5rem 0;
   line-height: 0;
 }
@@ -321,6 +325,10 @@ summary.markdown-callout-title::after {
 .markdown-img {
   display: block;
   margin: 0;
+}
+
+.markdown-img-wrapper .markdown-img {
+  border-radius: 0;
 }
 
 .markdown-img.lcp {

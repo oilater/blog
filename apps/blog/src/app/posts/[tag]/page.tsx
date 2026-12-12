@@ -3,9 +3,7 @@ export const dynamicParams = false;
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAllTags, getPostsByTag } from '#/lib/posts';
-import { PostsList } from '../components/PostsList';
-import { TagFilter } from '../components/TagFilter';
-import * as styles from '../posts.css';
+import { PostIndex } from '../components/PostIndex';
 
 interface Props {
   params: Promise<{ tag: string }>;
@@ -30,12 +28,7 @@ export default async function TagPostsPage({ params }: Props) {
 
   const filtered = getPostsByTag(tagName);
 
-  return (
-    <div className={styles.container}>
-      <TagFilter tags={allTags} selectedTag={tagName} />
-      <PostsList posts={filtered} />
-    </div>
-  );
+  return <PostIndex tags={allTags} selectedTag={tagName} posts={filtered} />;
 }
 
 export async function generateStaticParams() {

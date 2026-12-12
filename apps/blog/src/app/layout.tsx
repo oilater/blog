@@ -2,6 +2,7 @@ import './global.css';
 import { Analytics } from '@vercel/analytics/react';
 import type { Metadata } from 'next';
 import { GoogleAnalyticsLoader } from '#/components/GoogleAnalyticsLoader';
+import { HIDE_ANNOUNCEMENT_SCRIPT } from '#/lib/announcement';
 import { Footer } from '#components/Footer';
 import { Header } from '#components/Header';
 import { SectionContainer } from '#components/SectionContainer';
@@ -56,6 +57,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ko" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: HIDE_ANNOUNCEMENT_SCRIPT }} />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link
           rel="stylesheet"

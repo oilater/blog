@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
-import { Announcement } from '#/components/Announcement';
 import { getAllPosts, getAllTags } from '#/lib/posts';
-import { PostsList } from './posts/components/PostsList';
-import { TagFilter } from './posts/components/TagFilter';
+import { PostIndex } from './posts/components/PostIndex';
 import * as styles from './posts/posts.css';
 
 export const metadata: Metadata = {
@@ -15,9 +13,7 @@ export default function HomePage() {
 
   return (
     <div className={styles.container}>
-      <Announcement />
-      <TagFilter tags={allTags} />
-      <PostsList posts={allPosts.filter((p) => p.tag !== 'LeetCode')} />
+      <PostIndex tags={allTags} posts={allPosts.filter((p) => p.tag !== 'LeetCode')} />
     </div>
   );
 }

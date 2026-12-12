@@ -1,18 +1,20 @@
 import { style } from '@vanilla-extract/css';
+import { squircle } from '#/tokens/shape';
 import { themeColor } from '#/tokens/theme.css';
 
 export const thumbnail = style({
+  ...squircle,
   position: 'relative',
   flexShrink: 0,
   width: 72,
   height: 72,
-  borderRadius: 12,
+  borderRadius: 16,
   overflow: 'hidden',
   '@media': {
     '(max-width: 640px)': {
       width: 56,
       height: 56,
-      borderRadius: 10,
+      borderRadius: 13,
     },
   },
 });

@@ -1,4 +1,5 @@
 import { globalStyle, style } from '@vanilla-extract/css';
+import { squircle } from '#/tokens/shape';
 
 const MOBILE = '(max-width: 599px)';
 
@@ -7,9 +8,10 @@ const BRAND_FROM = '#4d71fa';
 const BRAND_TO = '#3656ee';
 
 export const card = style({
+  ...squircle,
   position: 'relative',
   marginBottom: 32,
-  borderRadius: 20,
+  borderRadius: 26,
   background: `linear-gradient(135deg, ${BRAND_FROM} 0%, ${BRAND_TO} 100%)`,
   boxShadow: '0 8px 24px -12px rgba(54, 86, 238, 0.6)',
   color: '#fff',

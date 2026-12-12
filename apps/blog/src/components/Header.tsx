@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { githubIcon, githubLabel, header, headerInner, linkItem, logo, nav } from '#/app/layout.css';
-import { BlogConfig } from '#/constants/config';
 import { ThemeSwitch } from '#components/ThemeSwitch';
 import { NavItem } from './NavItem';
 
@@ -12,7 +11,7 @@ export function Header() {
     <header className={header}>
       <div className={headerInner}>
         <Link href="/" className={logo}>
-          {BlogConfig.author.name}
+          @oilater
         </Link>
         <nav className={nav}>
           <NavItem href="/" label="Posts" prefetch={false} />

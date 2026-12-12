@@ -1,4 +1,5 @@
 import { style } from '@vanilla-extract/css';
+import { squircle } from '#/tokens/shape';
 import { themeColor } from '#/tokens/theme.css';
 
 export const container = style({
@@ -61,26 +62,27 @@ export const viewToolbar = style({
 });
 
 export const viewOptions = style({
+  ...squircle,
   display: 'inline-flex',
   gap: 3,
   padding: 3,
   border: `1px solid ${themeColor.colors.borderColor}`,
-  borderRadius: 12,
+  borderRadius: 18,
   backgroundColor: themeColor.colors.surface,
 });
 
 export const viewButton = style({
+  ...squircle,
   display: 'inline-flex',
   alignItems: 'center',
-  gap: 6,
-  padding: '6px 9px',
+  justifyContent: 'center',
+  width: 40,
+  height: 40,
+  padding: 0,
   border: 0,
-  borderRadius: 8,
+  borderRadius: 13,
   backgroundColor: 'transparent',
   color: themeColor.colors.subFontColor,
-  fontFamily: 'inherit',
-  fontSize: 13,
-  fontWeight: 600,
   cursor: 'pointer',
   selectors: {
     '&[aria-pressed="true"]': {
@@ -104,14 +106,12 @@ export const postsGrid = style({
 });
 
 export const postLink = style({
+  ...squircle,
   display: 'flex',
   alignItems: 'center',
   gap: 16,
   padding: '20px 20px 20px 24px',
-  borderRadius: 20,
-  // Keep border-radius as the fallback while newer browsers render a continuous squircle curve.
-  // @ts-expect-error cornerShape is not included in vanilla-extract's CSS types yet.
-  cornerShape: 'squircle',
+  borderRadius: 26,
   backgroundColor: themeColor.colors.surface,
   color: 'inherit',
   textDecoration: 'none',
@@ -127,7 +127,7 @@ export const postLink = style({
     },
     '(max-width: 599px)': {
       padding: '18px 14px 18px 18px',
-      borderRadius: 18,
+      borderRadius: 22,
     },
   },
   ':active': {

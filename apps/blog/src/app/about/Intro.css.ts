@@ -1,4 +1,5 @@
 import { style } from '@vanilla-extract/css';
+import { squircle } from '#/tokens/shape';
 import { themeColor } from '#tokens/theme.css';
 
 export const wrapper = style({
@@ -13,9 +14,10 @@ export const photoWrapper = style({
 });
 
 export const profileImage = style({
+  ...squircle,
   width: 180,
   height: 'auto',
-  borderRadius: 12,
+  borderRadius: 24,
   backgroundColor: '#f0f0f0',
 });
 
