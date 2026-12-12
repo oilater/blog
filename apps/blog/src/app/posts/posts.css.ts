@@ -96,6 +96,21 @@ export const postsList = style({
   gap: 12,
 });
 
+export const postsContent = style({
+  '@media': {
+    '(prefers-reduced-motion: no-preference)': {
+      transition: 'opacity 160ms ease-out',
+      selectors: {
+        [`${tagFilter}:has([data-category-pending]) ~ &`]: {
+          opacity: 0.72,
+          // A fast navigation never reaches the start of the fade.
+          transitionDelay: '120ms',
+        },
+      },
+    },
+  },
+});
+
 export const viewToolbar = style({
   display: 'flex',
   alignItems: 'center',

@@ -1,9 +1,14 @@
 'use client';
 
-import Link from 'next/link';
+import Link, { useLinkStatus } from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import * as styles from '../posts.css';
+
+function CategoryLabel({ label }: { label: string }) {
+  const { pending } = useLinkStatus();
+  return <span data-category-pending={pending ? '' : undefined}>{label}</span>;
+}
 
 export function PostsCategoryTabs({ tags }: { tags: string[] }) {
   const pathname = decodeURI(usePathname());
@@ -69,7 +74,7 @@ export function PostsCategoryTabs({ tags }: { tags: string[] }) {
             className={styles.tagButton}
             onNavigate={() => setPending({ from: pathname, href })}
           >
-            {label}
+            <CategoryLabel label={label} />
           </Link>
         ))}
       </div>

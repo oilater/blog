@@ -87,7 +87,7 @@ export function PostsView({
           ))}
         </div>
       </div>
-      {children}
+      <div className={styles.postsContent}>{children}</div>
     </ViewContext.Provider>
   );
 }
