@@ -54,6 +54,55 @@ export const postsList = style({
   gap: 12,
 });
 
+export const viewToolbar = style({
+  display: 'flex',
+  justifyContent: 'flex-end',
+  marginBottom: 12,
+});
+
+export const viewOptions = style({
+  display: 'inline-flex',
+  gap: 3,
+  padding: 3,
+  border: `1px solid ${themeColor.colors.borderColor}`,
+  borderRadius: 12,
+  backgroundColor: themeColor.colors.surface,
+});
+
+export const viewButton = style({
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 6,
+  padding: '6px 9px',
+  border: 0,
+  borderRadius: 8,
+  backgroundColor: 'transparent',
+  color: themeColor.colors.subFontColor,
+  fontFamily: 'inherit',
+  fontSize: 13,
+  fontWeight: 600,
+  cursor: 'pointer',
+  selectors: {
+    '&[aria-pressed="true"]': {
+      backgroundColor: themeColor.colors.accentSoft,
+      color: themeColor.colors.titleFontColor,
+    },
+    '&:focus-visible': {
+      outline: `2px solid ${themeColor.colors.highLightFontColor}`,
+      outlineOffset: 2,
+    },
+  },
+});
+
+export const postsGrid = style({
+  display: 'grid',
+  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+  gap: 16,
+  '@media': {
+    '(max-width: 560px)': { gridTemplateColumns: 'minmax(0, 1fr)' },
+  },
+});
+
 export const postLink = style({
   display: 'flex',
   alignItems: 'center',
@@ -86,6 +135,21 @@ export const postLink = style({
   },
 });
 
+export const gridPostLink = style([
+  postLink,
+  {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+    gap: 0,
+    height: '100%',
+    padding: 0,
+    overflow: 'hidden',
+    '@media': {
+      '(max-width: 599px)': { padding: 0 },
+    },
+  },
+]);
+
 export const postBody = style({
   flex: 1,
   minWidth: 0,
@@ -93,6 +157,8 @@ export const postBody = style({
   flexDirection: 'column',
   gap: 8,
 });
+
+export const gridPostBody = style([postBody, { padding: '16px 18px 20px' }]);
 
 export const postMeta = style({
   display: 'flex',

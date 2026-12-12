@@ -14,11 +14,12 @@ import rehypePrism from 'rehype-prism-plus';
 import rehypeSlug from 'rehype-slug';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
+import { BlogConfig } from '#/constants/config';
 import { formatDate } from '#/lib/date';
 import { findLcpImageSrc } from '#/lib/lcp-image';
-import { BlogConfig } from '#/constants/config';
 import { getAdjacentPosts, getAllPosts, getExcerpt, getPost } from '#/lib/posts';
 import { rehypeImageSize, resolveAvifSrc } from '#/lib/rehype-image-size';
+import { rehypeObsidianCallouts } from '#/lib/rehype-obsidian-callouts.mjs';
 import { remarkObsidianImages } from '#/lib/remark-obsidian-images.mjs';
 import { Comments } from '../../components/Comments';
 import { PostNavigation } from '../../components/PostNavigation';
@@ -124,6 +125,7 @@ export default async function PostPage({ params }: Props) {
             mdxOptions: {
               remarkPlugins: [remarkGfm, remarkMath, remarkObsidianImages],
               rehypePlugins: [
+                rehypeObsidianCallouts,
                 rehypeSlug,
                 [rehypeAutolinkHeadings, { behavior: 'append' }],
                 rehypeKatex,

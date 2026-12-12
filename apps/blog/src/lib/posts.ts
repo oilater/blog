@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
+import { OBSIDIAN_IMAGE_PATTERN, resolveAttachment } from './obsidian-attachments.mjs';
 
 export interface PostMetadata {
   title: string;
@@ -14,6 +15,9 @@ export interface PostMetadata {
 
 const postsDirectory = path.join(process.cwd(), 'posts');
 const LAST_TAGS = ['LeetCode'];
+const fencedCode = /^(?: {0,3})(```+|~~~+)[^\n]*\n[\s\S]*?^ {0,3}\1[\t ]*(?:\n|$)/gm;
+const markdownImage =
+  /(?<![\\!])!\[(?:\\.|\[lcp\]|[^\]\\])*\]\((?:<([^>\n]+)>|([^\s)]+))(?:[\t ]+["'][^\n]*?["'])?[\t ]*\)/g;
 
 // 로컬 개발 중에는 작성 중인 글도 미리볼 수 있게 노출한다.
 const SHOW_DRAFTS = process.env.NODE_ENV === 'development';
@@ -50,9 +54,31 @@ function readPost(filePath: string, fileName: string, tag?: string): PostMetadat
     slug: tag ? `${tag}/${name}` : name,
     tag,
     description: data.description || getExcerpt(content),
-    thumbnail: data.thumbnail || data.poster,
+    thumbnail: data.thumbnail || data.poster || findPostThumbnail(content),
     icon: data.icon,
   };
+}
+
+function findPostThumbnail(markdown: string) {
+  const content = markdown.replace(fencedCode, '');
+  const embeds = [...content.matchAll(OBSIDIAN_IMAGE_PATTERN), ...content.matchAll(markdownImage)].sort(
+    (a, b) => a.index - b.index,
+  );
+
+  for (const match of embeds) {
+    if (match[0].startsWith('![[') && match.length === 2) {
+      const target = match[1]?.split('|')[0];
+      const image = target && resolveAttachment(target);
+      if (image) return image.src;
+      continue;
+    }
+
+    const src = match[1] ?? match[2];
+    if (!src?.startsWith('/posts/')) continue;
+    const relative = src.slice(1);
+    if (relative.split('/').some((part) => !part || part === '..' || part === '.')) continue;
+    if (fs.existsSync(path.join(process.cwd(), 'public', relative))) return src;
+  }
 }
 
 export function getAllPosts(): PostMetadata[] {
@@ -106,13 +132,14 @@ export function getPost(tag: string, slug: string) {
 /** 마크다운 본문에서 첫 문단을 평문으로 뽑아 설명문으로 쓴다. */
 export function getExcerpt(markdown: string, maxLength = 150): string {
   const text = markdown
-    .replace(/^(```|~~~)[\s\S]*?^\1/gm, '')
+    .replace(fencedCode, '')
+    .replace(OBSIDIAN_IMAGE_PATTERN, '')
+    .replace(markdownImage, '')
     .split(/\n\s*\n/)
-    .filter((block) => !/^\s*(#|\||---|<)/.test(block))
+    .filter((block) => !/^\s*(#|\||---|<|>\s*\[!)/.test(block))
     .map((block) =>
       block
         .replace(/<[^>]+>/g, '')
-        .replace(/!\[.*?\]\([^)]*\)/g, '')
         .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
         .replace(/^\s{0,3}>\s*/gm, '')
         .replace(/^\s{0,3}([-*+]|\d+\.)\s+/gm, '')
