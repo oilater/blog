@@ -1,6 +1,6 @@
 import { visit } from 'unist-util-visit';
 
-const marker = /^\[!([a-z][\w-]*)\]([+-]?)(?=[ \t\n\u00a0]|$)[ \t]*/i;
+const marker = /^\[!([a-z][\w-]*)\][+-]?(?=[ \t\n\u00a0]|$)[ \t]*/i;
 const calloutTypes = {
   abstract: { color: 'summary', icon: '≡' },
   example: { color: 'example', icon: '◇' },
@@ -27,7 +27,6 @@ export function rehypeObsidianCallouts() {
 
       const type = match[1].toLowerCase();
       const { color, icon } = Object.hasOwn(calloutTypes, type) ? calloutTypes[type] : calloutTypes.note;
-      const fold = match[2];
       const label = type[0].toUpperCase() + type.slice(1);
       const title = [];
       const paragraph = [
@@ -60,17 +59,21 @@ export function rehypeObsidianCallouts() {
         content.unshift({ ...firstBlock, children: body });
       }
 
-      node.tagName = fold ? 'details' : 'aside';
+      node.tagName = 'aside';
       node.properties = {
         ...node.properties,
-        className: ['markdown-callout', `markdown-callout--${color}`],
-        ...(fold === '+' ? { open: true } : {}),
+        className: [
+          'markdown-callout',
+          `markdown-callout--${color}`,
+          ...(isExplicitlyBlank ? ['markdown-callout--icon-only'] : []),
+        ],
+        ...(isExplicitlyBlank ? { ariaLabel: label } : {}),
       };
       node.children = [
         {
           type: 'element',
-          tagName: fold ? 'summary' : 'div',
-          properties: { className: ['markdown-callout-title'], ...(isExplicitlyBlank ? { ariaLabel: label } : {}) },
+          tagName: 'div',
+          properties: { className: ['markdown-callout-title'] },
           children: [
             {
               type: 'element',

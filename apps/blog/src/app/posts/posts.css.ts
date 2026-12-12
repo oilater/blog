@@ -9,44 +9,73 @@ export const container = style({
 });
 
 export const tagFilter = style({
+  overflowX: 'auto',
+  scrollbarWidth: 'none',
+  marginBottom: '1.5rem',
+});
+
+export const tagTrack = style({
+  position: 'relative',
+  isolation: 'isolate',
   display: 'flex',
-  flexWrap: 'wrap',
-  gap: '0.5rem',
-  marginBottom: '2rem',
+  justifyContent: 'space-between',
+  boxSizing: 'border-box',
+  width: '100%',
+  minWidth: 'max-content',
+  padding: 4,
+  gap: 2,
+  borderRadius: 999,
+  backgroundColor: themeColor.colors.tagBackground,
 });
 
-export const tagButton = style({
-  padding: '6px 12px',
-  borderRadius: 16,
-  border: '1px solid transparent',
-  cursor: 'pointer',
-  textDecoration: 'none',
-  fontSize: 13,
-  fontWeight: 500,
-  transition: 'all 0.15s ease',
-});
+// Samples of a damped spring with a small overshoot.
+const categorySpring =
+  'linear(0, .108, .332, .571, .77, .912, .999, 1.041, 1.054, 1.05, 1.038, 1.025, 1.014, 1.006, 1.001, .998, 1)';
 
-export const tagButtonActive = style({
-  backgroundColor: themeColor.colors.highLightFontColor,
-  color: '#fff',
-});
-
-export const tagButtonInactive = style({
-  backgroundColor: 'transparent',
-  color: themeColor.colors.subFontColor,
-  borderColor: themeColor.colors.borderColor,
-  ':hover': {
-    color: themeColor.colors.titleFontColor,
-    borderColor: themeColor.colors.highLightFontColor,
+export const tagIndicator = style({
+  position: 'absolute',
+  zIndex: -1,
+  inset: '4px auto 4px 0',
+  width: 0,
+  borderRadius: 999,
+  pointerEvents: 'none',
+  backgroundColor: themeColor.colors.surfaceHover,
+  boxShadow: '0 1px 3px rgba(0, 0, 0, 0.14)',
+  selectors: {
+    [`${tagTrack}[data-ready] &`]: {
+      transition:
+        'transform 520ms var(--category-tab-easing, ease-out), width 520ms var(--category-tab-easing, ease-out)',
+    },
+  },
+  '@supports': {
+    '(transition-timing-function: linear(0, 1))': {
+      vars: { '--category-tab-easing': categorySpring },
+    },
+  },
+  '@media': {
+    '(prefers-reduced-motion: reduce)': {
+      selectors: { [`${tagTrack}[data-ready] &`]: { transition: 'none' } },
+    },
   },
 });
 
-export const tagSeparator = style({
-  color: themeColor.colors.borderColor,
-  fontSize: 15,
-  alignSelf: 'center',
-  padding: '0 2px',
-  userSelect: 'none',
+export const tagButton = style({
+  display: 'grid',
+  flex: '1 0 auto',
+  placeItems: 'center',
+  minHeight: 44,
+  padding: '0 15px',
+  borderRadius: 999,
+  color: themeColor.colors.subFontColor,
+  fontSize: 14,
+  fontWeight: 550,
+  textDecoration: 'none',
+  whiteSpace: 'nowrap',
+  selectors: {
+    '&:hover, &[data-selected="true"]': { color: themeColor.colors.titleFontColor },
+    [`${tagTrack}:not([data-ready]) &[data-selected="true"]`]: { backgroundColor: themeColor.colors.surfaceHover },
+    '&:focus-visible': { outline: `2px solid ${themeColor.colors.highLightFontColor}`, outlineOffset: -2 },
+  },
 });
 
 export const postsList = style({
@@ -62,32 +91,32 @@ export const viewToolbar = style({
 });
 
 export const viewOptions = style({
-  ...squircle,
   display: 'inline-flex',
-  gap: 3,
-  padding: 3,
-  border: `1px solid ${themeColor.colors.borderColor}`,
-  borderRadius: 18,
-  backgroundColor: themeColor.colors.surface,
+  gap: 4,
+  padding: 4,
+  borderRadius: 999,
+  backgroundColor: themeColor.colors.tagBackground,
 });
 
 export const viewButton = style({
-  ...squircle,
   display: 'inline-flex',
   alignItems: 'center',
   justifyContent: 'center',
-  width: 40,
-  height: 40,
+  width: 36,
+  height: 36,
   padding: 0,
   border: 0,
-  borderRadius: 13,
+  borderRadius: '50%',
   backgroundColor: 'transparent',
-  color: themeColor.colors.subFontColor,
+  color: themeColor.colors.cardDescriptionFontColor,
   cursor: 'pointer',
   selectors: {
-    '&[aria-pressed="true"]': {
-      backgroundColor: themeColor.colors.accentSoft,
+    '&:hover, &[aria-pressed="true"]': {
       color: themeColor.colors.titleFontColor,
+    },
+    '&[aria-pressed="true"]': {
+      backgroundColor: themeColor.colors.surfaceHover,
+      boxShadow: '0 1px 3px rgba(0, 0, 0, 0.15)',
     },
     '&:focus-visible': {
       outline: `2px solid ${themeColor.colors.highLightFontColor}`,
@@ -138,15 +167,11 @@ export const postLink = style({
 export const gridPostLink = style([
   postLink,
   {
-    flexDirection: 'column',
-    alignItems: 'stretch',
-    gap: 0,
+    alignItems: 'flex-start',
+    boxSizing: 'border-box',
+    gap: 12,
     height: '100%',
-    padding: 0,
-    overflow: 'hidden',
-    '@media': {
-      '(max-width: 599px)': { padding: 0 },
-    },
+    padding: '18px 16px 18px 18px',
   },
 ]);
 
@@ -157,8 +182,6 @@ export const postBody = style({
   flexDirection: 'column',
   gap: 8,
 });
-
-export const gridPostBody = style([postBody, { padding: '16px 18px 20px' }]);
 
 export const postMeta = style({
   display: 'flex',

@@ -14,8 +14,8 @@ export function Header() {
           @oilater
         </Link>
         <nav className={nav}>
-          <NavItem href="/" label="Posts" prefetch={false} />
-          <NavItem href="/about" label="About" prefetch={false} />
+          <NavItem href="/" label="글" prefetch={false} />
+          <NavItem href="/about" label="소개" prefetch={false} />
           <a
             href="https://github.com/oilater"
             target="_blank"

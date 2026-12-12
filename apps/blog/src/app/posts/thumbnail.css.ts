@@ -5,6 +5,7 @@ import { themeColor } from '#/tokens/theme.css';
 export const thumbnail = style({
   ...squircle,
   position: 'relative',
+  alignSelf: 'center',
   flexShrink: 0,
   width: 72,
   height: 72,
@@ -28,14 +29,14 @@ export const listImageThumbnail = style([
   },
 ]);
 
-export const gridThumbnail = style({
-  position: 'relative',
-  width: '100%',
-  aspectRatio: '16 / 9',
-  order: -1,
-  flexShrink: 0,
-  overflow: 'hidden',
-});
+export const gridImageThumbnail = style([
+  thumbnail,
+  {
+    width: 88,
+    height: 88,
+    '@media': { '(max-width: 640px)': { width: 72, height: 72 } },
+  },
+]);
 
 export const image = style({
   objectFit: 'cover',
