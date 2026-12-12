@@ -47,9 +47,9 @@ createGlobalTheme('[data-theme="light"]', themeColor, {
     skeletonColor: palette.grey100,
     surface: '#f8f8f9',
     surfaceHover: '#f0f0f2',
-    accentSoft: 'rgba(254, 229, 0, 0.28)',
-    selectionBackground: '#FEE500',
-    selectionForeground: '#191919',
+    accentSoft: 'rgba(217, 119, 6, 0.10)',
+    selectionBackground: '#18181b',
+    selectionForeground: '#ffffff',
   },
 });
 
@@ -73,8 +73,8 @@ createGlobalTheme('[data-theme="dark"]', themeColor, {
     skeletonColor: '#303037',
     surface: '#242429',
     surfaceHover: '#34343d',
-    accentSoft: 'rgba(254, 229, 0, 0.18)',
-    selectionBackground: '#FEE500',
-    selectionForeground: '#191919',
+    accentSoft: 'rgba(250, 204, 21, 0.14)',
+    selectionBackground: '#f4f4f5',
+    selectionForeground: '#18181b',
   },
 });
