@@ -17,13 +17,16 @@ export const header = style({
 
 export const headerInner = style({
   width: '100%',
-  maxWidth: 'calc(100% - 40px)',
+  maxWidth: 'calc(100% - 32px)',
   height: '100%',
   display: 'flex',
   justifyContent: 'space-between',
   alignItems: 'center',
 
   '@media': {
+    '(min-width: 600px)': {
+      maxWidth: 'calc(100% - 40px)',
+    },
     '(min-width: 860px)': {
       maxWidth: 820,
     },

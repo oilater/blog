@@ -12,6 +12,16 @@ export const tagFilter = style({
   overflowX: 'auto',
   scrollbarWidth: 'none',
   marginBottom: '1.5rem',
+  '@media': {
+    '(max-width: 599px)': {
+      marginInline: -16,
+      paddingInline: 16,
+    },
+    '(min-width: 600px) and (max-width: 859px)': {
+      marginInline: -20,
+      paddingInline: 20,
+    },
+  },
 });
 
 export const tagTrack = style({
