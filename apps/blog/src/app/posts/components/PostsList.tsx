@@ -1,6 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import NumberFlow from '@yceffort/number-flow-react';
+import { usePathname } from 'next/navigation';
+import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
 import type { PostMetadata } from '#/lib/posts';
 import * as styles from '../posts.css';
 import { PostCard } from './PostCard';
@@ -11,8 +13,19 @@ const viewOptions = [
 ] as const;
 const VIEW_KEY = 'blog:posts-view';
 type View = (typeof viewOptions)[number]['value'];
+const ViewContext = createContext<View>('list');
 
-export function PostsList({ posts }: { posts: PostMetadata[] }) {
+export function PostsView({
+  counts,
+  total,
+  children,
+}: {
+  counts: { tag: string; count: number }[];
+  total: number;
+  children: ReactNode;
+}) {
+  const pathname = decodeURI(usePathname());
+  const count = counts.find(({ tag }) => pathname === `/posts/${tag}`)?.count ?? total;
   const [view, setView] = useState<View>('list');
   const [interacted, setInteracted] = useState(false);
 
@@ -24,11 +37,13 @@ export function PostsList({ posts }: { posts: PostMetadata[] }) {
     }
   }, []);
 
-  if (!posts.length) return <div className={styles.noPosts}>아직 작성된 포스트가 없어요 🥲</div>;
-
   return (
-    <>
+    <ViewContext.Provider value={view}>
       <div className={styles.viewToolbar}>
+        <span className={styles.postCount} role="status">
+          <NumberFlow value={count} locales="ko-KR" />
+          개의 글
+        </span>
         <div
           role="group"
           aria-label="게시글 보기 방식"
@@ -72,11 +87,20 @@ export function PostsList({ posts }: { posts: PostMetadata[] }) {
           ))}
         </div>
       </div>
-      <div className={view === 'cards' ? styles.postsGrid : styles.postsList}>
-        {posts.map((post) => (
-          <PostCard key={post.slug} post={post} isGrid={view === 'cards'} />
-        ))}
-      </div>
-    </>
+      {children}
+    </ViewContext.Provider>
+  );
+}
+
+export function PostsList({ posts }: { posts: PostMetadata[] }) {
+  const isGrid = useContext(ViewContext) === 'cards';
+  if (!posts.length) return <div className={styles.noPosts}>아직 작성된 포스트가 없어요 🥲</div>;
+
+  return (
+    <div className={isGrid ? styles.postsGrid : styles.postsList}>
+      {posts.map((post) => (
+        <PostCard key={post.slug} post={post} isGrid={isGrid} />
+      ))}
+    </div>
   );
 }

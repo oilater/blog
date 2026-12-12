@@ -98,8 +98,17 @@ export const postsList = style({
 
 export const viewToolbar = style({
   display: 'flex',
-  justifyContent: 'flex-end',
+  alignItems: 'center',
+  justifyContent: 'space-between',
   marginBottom: 12,
+});
+
+export const postCount = style({
+  color: themeColor.colors.cardDescriptionFontColor,
+  fontSize: 14,
+  fontVariantNumeric: 'tabular-nums',
+  fontWeight: 500,
+  whiteSpace: 'nowrap',
 });
 
 export const viewOptions = style({
