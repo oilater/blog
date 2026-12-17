@@ -1,16 +1,12 @@
 'use client';
 
 import { type ComponentProps, useEffect, useRef, useState } from 'react';
+import { useI18n } from '#/components/I18nProvider';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
-const LABEL: Record<CopyState, string> = {
-  idle: '복사',
-  copied: '복사됨',
-  failed: '실패',
-};
-
 export function CodeBlock({ className, ...props }: ComponentProps<'pre'>) {
+  const { t } = useI18n();
   const preRef = useRef<HTMLPreElement>(null);
   const [state, setState] = useState<CopyState>('idle');
 
@@ -34,11 +30,17 @@ export function CodeBlock({ className, ...props }: ComponentProps<'pre'>) {
   return (
     <div className="markdown-code-block">
       <pre ref={preRef} className={`markdown-pre ${className ?? ''}`} {...props} />
-      <button type="button" className="markdown-copy-button" data-state={state} onClick={copy} aria-label="코드 복사">
-        {LABEL[state]}
+      <button
+        type="button"
+        className="markdown-copy-button"
+        data-state={state}
+        onClick={copy}
+        aria-label={t.code.label}
+      >
+        {t.code[state]}
       </button>
       <span className="sr-only" aria-live="polite">
-        {state === 'copied' ? '코드를 복사했어요' : ''}
+        {state === 'copied' ? t.code.done : ''}
       </span>
     </div>
   );

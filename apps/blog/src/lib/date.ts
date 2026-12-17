@@ -1,7 +1,9 @@
-export function formatDate(date: string | Date): string {
+import type { Locale } from './messages';
+
+export function formatDate(date: string | Date, locale: Locale = 'ko'): string {
   if (typeof date === 'string') return date;
 
-  return new Date(date).toLocaleDateString('ko-KR', {
+  return new Date(date).toLocaleDateString(locale === 'en' ? 'en-US' : 'ko-KR', {
     year: 'numeric',
     month: 'long',
     day: 'numeric',

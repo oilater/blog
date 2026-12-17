@@ -3,13 +3,14 @@
 import NumberFlow from '@yceffort/number-flow-react';
 import { usePathname } from 'next/navigation';
 import { createContext, type ReactNode, useContext, useEffect, useState } from 'react';
+import { useI18n } from '#/components/I18nProvider';
 import type { PostMetadata } from '#/lib/posts';
 import * as styles from '../posts.css';
 import { PostCard } from './PostCard';
 
 const viewOptions = [
-  { value: 'list', label: '목록형', icon: 'M9 5h11M9 12h11M9 19h11M4 5h1M4 12h1M4 19h1' },
-  { value: 'cards', label: '카드형', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
+  { value: 'list', label: 'viewList', icon: 'M9 5h11M9 12h11M9 19h11M4 5h1M4 12h1M4 19h1' },
+  { value: 'cards', label: 'viewCards', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
 ] as const;
 const VIEW_KEY = 'blog:posts-view';
 type View = (typeof viewOptions)[number]['value'];
@@ -20,12 +21,13 @@ export function PostsView({
   total,
   children,
 }: {
-  counts: { tag: string; count: number }[];
+  counts: { href: string; count: number }[];
   total: number;
   children: ReactNode;
 }) {
+  const { locale, t } = useI18n();
   const pathname = decodeURI(usePathname());
-  const count = counts.find(({ tag }) => pathname === `/posts/${tag}`)?.count ?? total;
+  const count = counts.find(({ href }) => pathname === href)?.count ?? total;
   const [view, setView] = useState<View>('list');
   const [interacted, setInteracted] = useState(false);
 
@@ -41,12 +43,12 @@ export function PostsView({
     <ViewContext.Provider value={view}>
       <div className={styles.viewToolbar}>
         <span className={styles.postCount} role="status">
-          <NumberFlow value={count} locales="ko-KR" />
-          개의 글
+          <NumberFlow value={count} locales={locale === 'en' ? 'en-US' : 'ko-KR'} />
+          {count === 1 ? t.list.countOne : t.list.countOther}
         </span>
         <div
           role="group"
-          aria-label="게시글 보기 방식"
+          aria-label={t.list.view}
           className={styles.viewOptions}
           data-view={view}
           data-interacted={interacted ? '' : undefined}
@@ -56,10 +58,10 @@ export function PostsView({
             <button
               key={value}
               type="button"
-              aria-label={label}
+              aria-label={t.list[label]}
               aria-pressed={view === value}
               className={styles.viewButton}
-              title={label}
+              title={t.list[label]}
               onClick={() => {
                 setInteracted(true);
                 setView(value);
@@ -93,8 +95,9 @@ export function PostsView({
 }
 
 export function PostsList({ posts }: { posts: PostMetadata[] }) {
+  const { t } = useI18n();
   const isGrid = useContext(ViewContext) === 'cards';
-  if (!posts.length) return <div className={styles.noPosts}>아직 작성된 포스트가 없어요 🥲</div>;
+  if (!posts.length) return <div className={styles.noPosts}>{t.list.empty}</div>;
 
   return (
     <div className={isGrid ? styles.postsGrid : styles.postsList}>

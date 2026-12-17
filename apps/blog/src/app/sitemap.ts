@@ -1,30 +1,35 @@
 import type { MetadataRoute } from 'next';
 import { BlogConfig } from '#/constants/config';
-import { getAllPosts, getAllTags } from '#/lib/posts';
+import { getAllPosts, getAllTags, getPost } from '#/lib/posts';
 
-const BASE_URL = BlogConfig.url;
+const toUrl = (path: string) => `${BlogConfig.url}${path === '/' ? '' : encodeURI(path)}`;
+
+/** 언어별 주소를 각각 싣고 서로를 hreflang으로 가리키게 한다. */
+function localized(paths: { ko: string; en?: string }, lastModified?: Date): MetadataRoute.Sitemap {
+  const ko = toUrl(paths.ko);
+  if (!paths.en) return [{ url: ko, lastModified }];
+
+  const en = toUrl(paths.en);
+  const alternates = { languages: { ko, en, 'x-default': en } };
+  return [ko, en].map((url) => ({ url, lastModified, alternates }));
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts().filter((post) => post.tag);
   const latest = posts[0] ? new Date(posts[0].date) : new Date();
+  const enTags = getAllTags('en');
 
-  const staticPages: MetadataRoute.Sitemap = [
-    { url: BASE_URL, lastModified: latest },
-    { url: `${BASE_URL}/about` },
-    { url: `${BASE_URL}/contents/fiva` },
+  return [
+    ...localized({ ko: '/', en: '/en' }, latest),
+    ...localized({ ko: '/about', en: '/en/about' }),
+    ...localized({ ko: '/contents/fiva' }),
+    ...getAllTags().flatMap(({ tag, href }) =>
+      localized({ ko: href, en: enTags.find((enTag) => enTag.tag === tag)?.href }),
+    ),
+    ...posts.flatMap((post) => {
+      const [tag = '', slug = ''] = post.slug.split('/').map(encodeURIComponent);
+      const hrefs = getPost('ko', tag, slug)?.hrefs ?? { ko: post.href };
+      return localized(hrefs, new Date(post.date));
+    }),
   ];
-
-  const tagPages: MetadataRoute.Sitemap = getAllTags().map((tag) => ({
-    url: `${BASE_URL}/posts/${encodeURIComponent(tag)}`,
-  }));
-
-  const postPages: MetadataRoute.Sitemap = posts.map((post) => {
-    const path = post.slug.split('/').map(encodeURIComponent).join('/');
-    return {
-      url: `${BASE_URL}/posts/${path}`,
-      lastModified: new Date(post.date),
-    };
-  });
-
-  return [...staticPages, ...tagPages, ...postPages];
 }

@@ -1,13 +1,12 @@
 'use client';
 
 import Giscus from '@giscus/react';
-import { usePathname } from 'next/navigation';
 import { useTheme } from 'next-themes';
+import { useI18n } from '#/components/I18nProvider';
 
-export function Comments() {
+export function Comments({ term }: { term: string }) {
   const { resolvedTheme } = useTheme();
-  const pathname = usePathname();
-  const decodedPathname = decodeURIComponent(pathname);
+  const { locale } = useI18n();
 
   return (
     <Giscus
@@ -16,13 +15,13 @@ export function Comments() {
       category="Comments"
       categoryId="DIC_kwDOPe3C284C1XJc"
       mapping="specific"
-      term={decodedPathname}
+      term={term}
       strict="1"
       reactionsEnabled="1"
       emitMetadata="0"
       inputPosition="bottom"
       theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
-      lang="ko"
+      lang={locale}
     />
   );
 }

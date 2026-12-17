@@ -1,25 +1,38 @@
 import Link from 'next/link';
+import { type Locale, messages } from '#/lib/messages';
 import type { PostMetadata } from '#/lib/posts';
 import * as styles from '../post-nav.css';
 
-function NavCard({ post, direction }: { post: PostMetadata; direction: 'prev' | 'next' }) {
+interface NavCardProps {
+  post: PostMetadata;
+  direction: 'prev' | 'next';
+  locale: Locale;
+}
+
+function NavCard({ post, direction, locale }: NavCardProps) {
   const isNext = direction === 'next';
 
   return (
-    <Link href={`/posts/${post.slug}`} className={`${styles.card} ${isNext ? styles.cardNext : ''}`} prefetch={false}>
-      <span className={styles.label}>{isNext ? '다음 글 →' : '← 이전 글'}</span>
+    <Link href={post.href} className={`${styles.card} ${isNext ? styles.cardNext : ''}`} prefetch={false}>
+      <span className={styles.label}>{messages[locale].post[direction]}</span>
       <span className={styles.title}>{post.title}</span>
     </Link>
   );
 }
 
-export function PostNavigation({ prev, next }: { prev: PostMetadata | null; next: PostMetadata | null }) {
+interface PostNavigationProps {
+  prev: PostMetadata | null;
+  next: PostMetadata | null;
+  locale: Locale;
+}
+
+export function PostNavigation({ prev, next, locale }: PostNavigationProps) {
   if (!prev && !next) return null;
 
   return (
-    <nav aria-label="이전 글과 다음 글" className={styles.nav}>
-      {prev ? <NavCard post={prev} direction="prev" /> : <span />}
-      {next ? <NavCard post={next} direction="next" /> : <span />}
+    <nav aria-label={messages[locale].post.adjacent} className={styles.nav}>
+      {prev ? <NavCard post={prev} direction="prev" locale={locale} /> : <span />}
+      {next ? <NavCard post={next} direction="next" locale={locale} /> : <span />}
     </nav>
   );
 }

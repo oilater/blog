@@ -1,4 +1,5 @@
 import { style } from '@vanilla-extract/css';
+import { squircle } from '#tokens/shape';
 import { themeColor } from '#tokens/theme.css';
 
 export const header = style({
@@ -97,4 +98,56 @@ export const themeButton = style({
   ':active': {
     transform: 'scale(0.95)',
   },
+});
+
+export const languageSwitch = style({
+  position: 'relative',
+  display: 'flex',
+  color: themeColor.colors.titleFontColor,
+});
+
+export const languageMenu = style({
+  position: 'absolute',
+  top: 'calc(100% + 12px)',
+  right: 0,
+  minWidth: 148,
+  padding: 6,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 2,
+  borderRadius: 18,
+  ...squircle,
+  backgroundColor: themeColor.colors.surface,
+  boxShadow: `0 0 0 1px ${themeColor.colors.borderColor}, 0 12px 32px rgba(0, 0, 0, 0.18)`,
+});
+
+export const languageItem = style({
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  padding: '10px 12px',
+  borderRadius: 12,
+  fontSize: 14,
+  color: themeColor.colors.mainFontColor,
+  ':hover': { backgroundColor: themeColor.colors.surfaceHover },
+  selectors: {
+    '&[aria-current]': { fontWeight: 600, color: themeColor.colors.highLightFontColor },
+  },
+});
+
+export const notFoundPage = style({
+  minHeight: '60vh',
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
+  justifyContent: 'center',
+  gap: 8,
+  color: themeColor.colors.mainFontColor,
+});
+
+export const notFoundLinks = style({
+  display: 'flex',
+  gap: 20,
+  marginTop: 16,
+  color: themeColor.colors.highLightFontColor,
 });

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useI18n } from '#/components/I18nProvider';
 import * as styles from '../toc.css';
 
 interface Heading {
@@ -12,6 +13,7 @@ interface Heading {
 const ACTIVE_OFFSET = 120;
 
 export function Toc({ enabled }: { enabled: boolean }) {
+  const { t } = useI18n();
   const [headings, setHeadings] = useState<Heading[]>([]);
   const [activeId, setActiveId] = useState<string>('');
   const detailsRef = useRef<HTMLDetailsElement>(null);
@@ -75,13 +77,13 @@ export function Toc({ enabled }: { enabled: boolean }) {
   return (
     <>
       <details ref={detailsRef} className={styles.tocMobile}>
-        <summary className={styles.tocSummary}>목차</summary>
-        <nav className={styles.tocMobileNav} aria-label="목차">
+        <summary className={styles.tocSummary}>{t.post.toc}</summary>
+        <nav className={styles.tocMobileNav} aria-label={t.post.toc}>
           {list(() => detailsRef.current?.removeAttribute('open'))}
         </nav>
       </details>
       {headings.length > 0 && (
-        <aside className={styles.tocWrapper} aria-label="목차">
+        <aside className={styles.tocWrapper} aria-label={t.post.toc}>
           <nav className={styles.toc}>{list()}</nav>
         </aside>
       )}

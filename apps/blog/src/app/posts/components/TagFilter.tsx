@@ -3,6 +3,7 @@
 import Link, { useLinkStatus } from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useI18n } from '#/components/I18nProvider';
 import * as styles from '../posts.css';
 
 function CategoryLabel({ label }: { label: string }) {
@@ -10,9 +11,17 @@ function CategoryLabel({ label }: { label: string }) {
   return <span data-category-pending={pending ? '' : undefined}>{label}</span>;
 }
 
-export function PostsCategoryTabs({ tags }: { tags: string[] }) {
+interface PostsCategoryTabsProps {
+  tabs: { href: string; label: string }[];
+  /** 전체 목록을 보여주는 홈 경로와 `/posts` 경로 */
+  home: string;
+  all: string;
+}
+
+export function PostsCategoryTabs({ tabs, home, all }: PostsCategoryTabsProps) {
+  const { t } = useI18n();
   const pathname = decodeURI(usePathname());
-  const current = pathname === '/' ? '/posts' : pathname;
+  const current = pathname === home ? all : pathname;
   const [pending, setPending] = useState<{ from: string; href: string }>();
   const selected = pending?.from === pathname ? pending.href : current;
   const viewportRef = useRef<HTMLElement>(null);
@@ -57,15 +66,13 @@ export function PostsCategoryTabs({ tags }: { tags: string[] }) {
     return () => observer.disconnect();
   }, [selected]);
 
-  if (!tags.length) return null;
-
-  const tabs = [{ href: '/posts', label: '전체' }, ...tags.map((tag) => ({ href: `/posts/${tag}`, label: tag }))];
+  if (!tabs.length) return null;
 
   return (
-    <nav ref={viewportRef} aria-label="게시글 카테고리" className={styles.tagFilter}>
+    <nav ref={viewportRef} aria-label={t.list.categories} className={styles.tagFilter}>
       <div ref={trackRef} className={styles.tagTrack}>
         <span ref={indicatorRef} className={styles.tagIndicator} aria-hidden="true" />
-        {tabs.map(({ href, label }) => (
+        {[{ href: all, label: t.list.all }, ...tabs].map(({ href, label }) => (
           <Link
             key={href}
             href={href}

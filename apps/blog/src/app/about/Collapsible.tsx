@@ -1,20 +1,17 @@
 'use client';
 
 import { useState } from 'react';
+import { useI18n } from '#/components/I18nProvider';
 import * as styles from './Collapsible.css';
 
 export function Collapsible({ children }: { children: React.ReactNode }) {
+  const { t } = useI18n();
   const [open, setOpen] = useState(false);
 
   return (
     <div className={styles.wrapper}>
-      <button
-        type="button"
-        className={styles.toggle}
-        aria-expanded={open}
-        onClick={() => setOpen((prev) => !prev)}
-      >
-        {open ? '접기' : '자세히 보기'}
+      <button type="button" className={styles.toggle} aria-expanded={open} onClick={() => setOpen((prev) => !prev)}>
+        {open ? t.collapsible.close : t.collapsible.open}
         <svg
           aria-hidden="true"
           className={open ? styles.chevronOpen : styles.chevron}

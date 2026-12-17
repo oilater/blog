@@ -1,5 +1,6 @@
 import withBundleAnalyzerPkg from '@next/bundle-analyzer';
 import { createVanillaExtractPlugin } from '@vanilla-extract/next-plugin';
+import { getLocaleRedirects } from './src/lib/translations.mjs';
 
 const withBundleAnalyzer = withBundleAnalyzerPkg({
   enabled: process.env.ANALYZE === 'true',
@@ -11,6 +12,7 @@ const withVanillaExtract = createVanillaExtractPlugin();
 const nextConfig = {
   reactStrictMode: true,
   turbopack: {},
+  experimental: { globalNotFound: true },
   async redirects() {
     return [
       {
@@ -18,6 +20,7 @@ const nextConfig = {
         destination: encodeURI('/posts/웹 소설/요청이의-대모험'),
         permanent: true,
       },
+      ...getLocaleRedirects(),
     ];
   },
   images: {
